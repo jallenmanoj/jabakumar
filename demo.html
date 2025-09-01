@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Logger</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    #logArea {
+      width: 100%;
+      height: 300px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      overflow-y: auto;
+      background-color: #f9f9f9;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    #controls {
+      margin-top: 10px;
+    }
+    #logInput {
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+
+<h2>HTML Logger</h2>
+
+<div id="logArea"></div>
+
+<div id="controls">
+  <input type="text" id="logInput" placeholder="Enter log message">
+  <button onclick="logMessage()">Log</button>
+  <button onclick="clearLog()">Clear</button>
+</div>
+
+<script>
+  function logMessage() {
+    const input = document.getElementById('logInput');
+    const logArea = document.getElementById('logArea');
+    const timestamp = new Date().toLocaleTimeString();
+    const message = input.value.trim();
+
+    if (message) {
+      logArea.textContent += `[${timestamp}] ${message}\n`;
+      logArea.scrollTop = logArea.scrollHeight;
+      input.value = '';
+    }
+  }
+
+  function clearLog() {
+    document.getElementById('logArea').textContent = '';
+  }
+</script>
+
+</body>
+</html>
